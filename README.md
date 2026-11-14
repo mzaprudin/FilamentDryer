@@ -1,57 +1,52 @@
-# FilamentDryer
+<p align="center"><strong>English</strong> · <a href="README.RU.md">Русский</a></p>
 
-[![CI](https://github.com/mzaprudin/FilamentDryer/actions/workflows/ci.yml/badge.svg)](https://github.com/mzaprudin/FilamentDryer/actions/workflows/ci.yml)
+<h1><img src="assets/readme/hero-en.svg" width="100%" alt="Filament Dryer — drying and storage for two spools"></h1>
 
-[Русская версия](README.RU.md)
-
-**Status: Breadboard prototype tested, PCB routed (ready for fabrication)**
-
-Firmware for an ESP32 dryer with two filament spools. It heats the chamber,
-estimates moisture release from the air, and moves to a lower storage temperature
-when the preset's drying criterion or maximum time is reached. During storage it
-can detect new moisture and start another drying cycle.
+ESP32 firmware for **drying and storing two filament spools**. It estimates
+moisture release from chamber air, controls heat and ventilation, then switches
+to storage when the preset's drying criterion or time limit is reached.
 
 The device works from an OLED screen and rotary encoder without Wi-Fi. A web
 panel provides control, telemetry, weight calibration and firmware updates.
 Firmware version: **0.2.2**.
 
-```mermaid
-flowchart TD
-    Air["Air temperature and humidity"] --> Temperature["Temperature controller"]
-    Temperature --> Heater["Heater thermostat"]
-    Air --> Moisture["Moisture-release estimate"]
-    Moisture --> State["Drying / Hold"]
-    State --> Temperature
-    Moisture --> Vent["Ventilation cycle"]
-```
+**Status: Breadboard prototype tested, PCB routed (ready for fabrication)**
+
+[![CI](https://github.com/mzaprudin/FilamentDryer/actions/workflows/ci.yml/badge.svg)](https://github.com/mzaprudin/FilamentDryer/actions/workflows/ci.yml)
+
+[PCB](#pcb) · [Engineering decisions](#engineering-decisions) · [Build and run](#build-and-run)
+
+## PCB
+
+3D model of the board and its top and bottom layouts.
+
+<p align="center">
+  <a href="docs/assets/pcb-3d.png"><img src="docs/assets/pcb-3d.png" width="700" alt="FilamentDryer PCB 3D model"></a>
+</p>
+
+<p align="center">
+  <a href="docs/assets/pcb-top.svg"><img src="docs/assets/pcb-top.svg" width="400" alt="PCB top layout"></a>
+  <a href="docs/assets/pcb-bottom.svg"><img src="docs/assets/pcb-bottom.svg" width="400" alt="PCB bottom layout"></a>
+</p>
 
 ## Engineering decisions
 
-- **Measure moisture release.** Absolute humidity expresses water vapour in
-  g/m³. Its rise in the closed chamber gives a drying signal. Short ventilation
-  pulses exchange the air; measurements resume after the chamber settles.
-- **Require repeated evidence.** Two quiet measurement windows and the preset's
-  minimum drying time permit `Hold`. Windows also end by time, so flat humidity
-  can complete drying while the vent stays closed. In `Hold`, a quiet window
-  followed by a new wet window permits another drying cycle.
+- **Estimate moisture release.** The change in absolute humidity — water vapour
+  per volume of air — provides a drying signal in the closed chamber at a stable
+  temperature. Short ventilation pulses exchange the air between measurements.
+- **Dry, store and re-dry.** Two quiet measurement windows and the preset's minimum
+  time permit `Hold`, the storage phase. Windows also end by time, without an extra
+  purge. In storage, a quiet window followed by a new wet window permits re-drying.
 - **Control air and heater separately.** An air-temperature PID sets the heater's
   target temperature. An inner thermostat switches the heater on and off around
   that target, with a ceiling below its configured limit.
 - **Apply fan commands first.** The actuator layer raises fan duty to its minimum
   whenever heating is requested, then applies the heater command. Temperature
-  checks and a separate thermal fuse provide further protection.
+  checks and a separate thermal fuse are also part of the design.
 
 Hardware: ESP32-WROOM-32D, AHT30 air sensor, heater NTC thermistor, two HX711 load
 cells, a 24 V PTC heater, fans and a servo vent. Weight readings support spool
 monitoring; the moisture estimate uses the air sensor.
-
-## PCB
-
-![FilamentDryer PCB 3D model](docs/assets/pcb-3d.png)
-
-| Top | Bottom |
-|---|---|
-| [![PCB top layout](docs/assets/pcb-top.svg)](docs/assets/pcb-top.svg) | [![PCB bottom layout](docs/assets/pcb-bottom.svg)](docs/assets/pcb-bottom.svg) |
 
 ## Build and run
 

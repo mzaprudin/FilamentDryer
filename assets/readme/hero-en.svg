@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">Filament Dryer — drying and storage for two spools</title>
+  <desc id="desc">A schematic chamber holds two filament spools above a heater, with moist air leaving through a roof vent. ESP32 firmware estimates moisture release and controls drying and storage. This is a conceptual illustration.</desc>
+  <defs>
+    <g id="filament-spool" fill="#251c2b" stroke="#fbf1e5" stroke-width="3">
+      <circle r="52"/>
+      <circle r="39" stroke="#b8a8bd"/>
+      <circle r="28" stroke="#b8a8bd"/>
+      <circle r="15" fill="#34263b"/>
+      <path d="M-10-49v9m20-9v9M-10 49v-9m20 9v-9M-49-10h9m-9 20h9M49-10h-9m9 20h-9" fill="none"/>
+    </g>
+  </defs>
+  <rect width="1200" height="440" rx="24" fill="#251c2b"/>
+
+  <g id="project-title" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="52" y="166" font-size="104" font-weight="700" letter-spacing="-3" fill="#fbf1e5">Filament</text>
+    <text x="50" y="269" font-size="112" font-weight="700" letter-spacing="-4" fill="#ffae7d">Dryer</text>
+    <text x="56" y="339" font-size="40" fill="#fbf1e5">Drying and storage</text>
+    <text x="56" y="389" font-size="40" fill="#fbf1e5">for two spools</text>
+  </g>
+
+  <g id="drying-chamber" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="790" y="106" width="354" height="236" rx="20" fill="#34263b" stroke="#b8a8bd" stroke-width="3"/>
+    <g id="two-spools">
+      <use href="#filament-spool" transform="translate(880 224)"/>
+      <use href="#filament-spool" transform="translate(1054 224)"/>
+    </g>
+    <g id="heater" fill="none" stroke="#ffae7d" stroke-width="4">
+      <path d="M832 309h270"/>
+      <path d="M880 298c-7-6 7-11 0-17m87 17c-7-6 7-11 0-17m87 17c-7-6 7-11 0-17" stroke-width="3"/>
+    </g>
+    <g id="moist-air-vent" stroke="#dbc58d" stroke-width="3">
+      <rect x="935" y="98" width="64" height="16" rx="5" fill="#251c2b"/>
+      <path d="M951 94c-12-14 12-20 0-36m32 36c-12-14 12-20 0-36" fill="none"/>
+    </g>
+    <g id="chamber-feet" fill="#b8a8bd">
+      <rect x="816" y="343" width="32" height="13" rx="4"/>
+      <rect x="1086" y="343" width="32" height="13" rx="4"/>
+    </g>
+  </g>
+</svg>
